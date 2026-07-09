@@ -1,0 +1,20 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      # The test suite covers the ML/physics core, which depends only on numpy
+      # (no pygame/display), so CI is fast and needs no system SDL libraries.
+      - name: Install dependencies
+        run: pip install numpy pytest
+      - name: Run tests
+        run: pytest -q

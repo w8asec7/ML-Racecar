@@ -1,0 +1,6 @@
+# Runtime dependencies (pinned to a known-good set)
+numpy==2.1.1
+pygame==2.6.1
+matplotlib==3.10.1
+
+# Testing (dev): pip install pytest
